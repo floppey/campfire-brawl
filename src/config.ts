@@ -46,4 +46,4 @@ export const CLASSES = {
 
 export type WowClass = keyof typeof CLASSES
 
-export const RACES = ['Orc', 'Undead', 'Tauren', 'Troll', 'Blood Elf', 'Goblin', 'Other'] as const
+export const RACES = ['Orc', 'Undead', 'Tauren', 'Troll', 'Skyborne'] as const

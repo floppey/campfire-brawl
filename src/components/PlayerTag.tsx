@@ -27,10 +27,13 @@ export function PlayerTag({
   player,
   showLevel = true,
   link = true,
+  level,
 }: {
   player?: Player
   showLevel?: boolean
   link?: boolean
+  /** Level to display instead of the current one (e.g. level at the time of a duel). */
+  level?: number
 }) {
   if (!player) return <span className="muted">Unknown</span>
   const name = (
@@ -40,7 +43,11 @@ export function PlayerTag({
   )
   return (
     <span className="ptag">
-      {showLevel && <span className="lvl">{player.level}</span>}
+      {showLevel && (
+        <span className="lvl" title={level !== undefined && level !== player.level ? `Now level ${player.level}` : undefined}>
+          {level ?? player.level}
+        </span>
+      )}
       {link ? <Link to={`/player/${player.id}`}>{name}</Link> : name}
     </span>
   )

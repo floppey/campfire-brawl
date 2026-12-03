@@ -49,6 +49,20 @@ describe('computeStandings', () => {
     expect(stats.get('a')!.rating + stats.get('b')!.rating).toBe(2000)
   })
 
+  it('uses the levels frozen at duel time, not current levels', () => {
+    // b was 50 when they beat a (60), but has since dinged 60.
+    const then = computeStandings([player('a', 60), player('b', 60)], [match('m', 'a', 'b', 'b', 1, 60, 50)])
+    expect(then.stats.get('b')!.giantSlays).toBe(1)
+    expect(then.stats.get('b')!.rating).toBeGreaterThan(1040)
+    expect(then.stats.get('b')!.history[0].myLevel).toBe(50)
+  })
+
+  it('ignores undone results that still carry a timestamp', () => {
+    const m: Match = { ...match('m', 'a', 'b', 'a', 1, 30, 30), winner: null }
+    const { stats } = computeStandings([player('a', 30), player('b', 30)], [m])
+    expect(stats.get('a')!.history).toHaveLength(0)
+  })
+
   it('ignores unfinished matches', () => {
     const m: Match = { id: 'x', eventId: 'e', round: 1, p1: 'a', p2: 'b', createdAt: 0 }
     const { stats } = computeStandings([player('a', 10), player('b', 10)], [m])

@@ -267,11 +267,11 @@ function DuelCard({ m }: { m: Match }) {
     if (confirm(`${who} wins?`)) api.recordResult(m, winner, { p1: p1.level, p2: p2.level })
   }
 
-  const side = (pid: string, delta?: number) => {
+  const side = (pid: string, delta?: number, levelThen?: number) => {
     const isWinner = m.winner === pid
     return (
       <div className={`side ${done ? (isWinner ? 'winner' : 'loser') : ''}`}>
-        <PlayerTag player={playerMap.get(pid)} />
+        <PlayerTag player={playerMap.get(pid)} level={done ? levelThen : undefined} />
         {done && delta !== undefined && <Delta d={delta} />}
         {isAdmin && !done && (
           <button className="btn small primary" onClick={() => win(pid)}>
@@ -285,9 +285,9 @@ function DuelCard({ m }: { m: Match }) {
   return (
     <li className={`card duel ${done ? 'done' : 'pending'}`}>
       <div className="vs">
-        {side(m.p1, d?.p1Delta)}
+        {side(m.p1, d?.p1Delta, m.p1Level)}
         <span className="muted">vs</span>
-        {side(m.p2, d?.p2Delta)}
+        {side(m.p2, d?.p2Delta, m.p2Level)}
       </div>
       <OddsBar chance={chance} />
       {isAdmin && (

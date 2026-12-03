@@ -124,8 +124,19 @@ export const api = {
     })
     return update(ref(db!), patch)
   },
+  /**
+   * Records the winner and freezes both players' levels as they are right now.
+   * If the result was undone and is being re-entered, the original levels and
+   * timestamp are kept so the duel stays where it was in rating history.
+   */
   recordResult: (m: Match, winner: string, levels: { p1: number; p2: number }) =>
-    update(ref(db!, `matches/${m.id}`), { winner, playedAt: Date.now(), p1Level: levels.p1, p2Level: levels.p2 }),
-  clearResult: (m: Match) => update(ref(db!, `matches/${m.id}`), { winner: null, playedAt: null }),
+    update(ref(db!, `matches/${m.id}`), {
+      winner,
+      playedAt: m.playedAt ?? Date.now(),
+      p1Level: m.p1Level ?? levels.p1,
+      p2Level: m.p2Level ?? levels.p2,
+    }),
+  /** Clears only the winner; frozen levels and timestamp stay for re-entry. */
+  clearResult: (m: Match) => update(ref(db!, `matches/${m.id}`), { winner: null }),
   deleteMatch: (id: string) => remove(ref(db!, `matches/${id}`)),
 }

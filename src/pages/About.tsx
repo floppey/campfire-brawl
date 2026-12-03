@@ -44,8 +44,9 @@ export default function About() {
         {RATING.provisionalK} instead of {RATING.k}) so newcomers find their spot quickly.
       </p>
       <p>
-        Ratings are recalculated from the full duel history every time, so fixing a misclicked result corrects everyone
-        downstream.
+        Each duel remembers both fighters' levels at the moment the result was recorded, so leveling up later never
+        changes how old duels were scored. Ratings are recalculated from that full history every time, so fixing a
+        misclicked result corrects everyone downstream.
       </p>
 
       <h2>Matchmaking</h2>
